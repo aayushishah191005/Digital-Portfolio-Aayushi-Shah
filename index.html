@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aayushi Shah | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    
+.leadership-images {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap; /* ensures responsiveness */
+  margin-top: 20px;
+}
+
+.leader-img {
+  width: 45%;
+  max-width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.leader-img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+/* Global */
+* {margin:0; padding:0; box-sizing:border-box;}
+body {font-family:'Roboto', sans-serif; background:#f5f6f8; color:#1c1c1c; scroll-behavior:smooth;}
+
+/* Navbar */
+nav {
+    position: fixed;
+    top:0;
+    width:100%;
+    background:rgba(28,40,56,0.95);
+    color:white;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding:15px 50px;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+nav .logo {font-weight:bold; font-size:1.5rem; color:#f5f5f5;}
+nav ul {list-style:none; display:flex; gap:20px; flex-wrap:wrap;}
+nav ul li {cursor:pointer; font-weight:500;}
+nav ul li.active, nav ul li:hover {color:#00aaff;}
+
+/* Sections */
+section {
+    padding:100px 50px;
+    min-height:100vh;
+    background: linear-gradient(135deg, #1e2a38 0%, #283e59 100%);
+    color: #f5f5f5;
+    animation: fadeIn 1s ease-in-out;
+}
+h2 {color:#00aaff; margin-bottom:30px; font-size:2rem;}
+ul {list-style: disc; padding-left:20px; margin-bottom:20px;}
+li {margin-bottom:10px; line-height:1.6;}
+table {width:100%; border-collapse:collapse; margin-top:20px;}
+th, td {border:1px solid #ccc; padding:10px; text-align:left; background:#f5f5f5; color:#1c1c1c;}
+th {background:#00aaff; color:#fff;}
+.table-container {overflow-x:auto;}
+
+/* Hero Section */
+#home {display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; min-height:100vh;}
+#home img.profile-photo {
+    width:150px; height:150px; border-radius:50%; border:4px solid #00aaff; object-fit:cover; margin-bottom:20px;
+}
+#home h1 {font-size:3rem; margin-bottom:15px; color:#00aaff;}
+#home p {font-size:1.2rem; margin-bottom:10px;}
+#home .cta-buttons {display:flex; gap:20px; margin-top:20px; flex-wrap:wrap;}
+#home .cta-buttons a {
+    background:#00aaff; color:#fff; padding:12px 25px; border-radius:30px; text-decoration:none; font-weight:600; transition:0.3s;
+}
+#home .cta-buttons a:hover {background:#0077b6;}
+
+/* Contact Form */
+form input, form textarea {width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc;}
+form button {padding:12px 20px; border:none; border-radius:8px; background:#1e2a38; color:white; cursor:pointer;}
+form button:hover {background:#005f99;}
+
+/* Footer */
+footer {text-align:center; padding:30px 20px; background:#1e2a38; color:white;}
+
+/* Responsive */
+@media(max-width:768px){
+    nav {flex-direction:column; align-items:flex-start;}
+    nav ul {flex-direction:column; width:100%; gap:10px; margin-top:10px;}
+    section {padding:80px 20px;}
+    h2 {font-size:1.7rem;}
+    #home h1 {font-size:2rem;}
+}
+
+/* Animation */
+@keyframes fadeIn {from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);}}
+
+section p, section li, section span, section div {
+  font-size: 18px; /* default is often 16px, so +2px = +2 points roughly */
+  line-height: 1.7;
+}
+
+.project {
+  margin-bottom: 40px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.project h3 {
+  color: #00aaff;
+  margin-bottom: 10px;
+}
+
+.project p {
+  margin-bottom: 8px;
+}
+
+.project-img {
+  width: 100%;
+  max-width: 700px;
+  display: block;
+  margin: 18px auto 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Interdisciplinary Projects Layout */
+.project {
+  margin-bottom: 50px;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.project-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.project-text {
+  flex: 1 1 60%;
+}
+
+.project-text h3 {
+  color: #00aaff;
+  margin-bottom: 12px;
+}
+
+.project-text p {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.project-image {
+  flex: 1 1 35%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.project-image img {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.project-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .project-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .project-text, .project-image {
+    flex: 1 1 100%;
+  }
+  .project-image img {
+    max-width: 90%;
+    margin-top: 15px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">Aayushi Shah</div>
+    <ul>
+        <li class="active" data-target="home">Home</li>
+        <li data-target="contents">Contents</li>
+        <li data-target="introduction">Introduction</li>
+        <li data-target="resume">Resume</li>
+        <li data-target="projects">Projects</li>
+        <li data-target="skills">Advanced Skills</li>
+        <li data-target="leadership">Leadership</li>
+        <li data-target="ethics">Global Awareness</li>
+        <li data-target="future">Future Plans</li>
+        <li data-target="conclusion">Conclusion</li>
+        <li data-target="testimonial">Testimonial</li>
+        <li data-target="contact">Contact</li>
+    </ul>
+</nav>
+
+<!-- Cover Page -->
+<section id="home">
+    <img src="pfp.jpeg" alt="Aayushi Shah" class="profile-photo">
+    <h1>Aayushi Shah</h1>
+    <p>B.Tech in Computer Science | Pandit Deendayal Energy University</p>
+    <p>Submission Date: 12/11/2025</p>
+    <p>“Bridging Economics, Technology, and Innovation with Purpose.”</p>
+    <div class="cta-buttons">
+        <a href="#resume">View Resume</a>
+        <a href="#projects">Explore Projects</a>
+    </div>
+</section>
+
+<!-- Table of Contents -->
+<section id="contents">
+    <h2>Table of Contents</h2>
+    <ul>
+        <li><a href="#introduction" style="color:#00aaff;">Introduction and Learning Philosophy</a></li>
+        <li><a href="#resume" style="color:#00aaff;">Resume / CV</a></li>
+        <li><a href="#projects" style="color:#00aaff;">Interdisciplinary Projects and Research</a></li>
+        <li><a href="#skills" style="color:#00aaff;">Advanced Skill Development and Mastery</a></li>
+        <li><a href="#leadership" style="color:#00aaff;">Collaborative and Leadership Experiences</a></li>
+        <li><a href="#ethics" style="color:#00aaff;">Global Awareness and Ethical Considerations</a></li>
+        <li><a href="#future" style="color:#00aaff;">Future Aspirations and Professional Development</a></li>
+        <li><a href="#conclusion" style="color:#00aaff;">Conclusion and Self-Assessment</a></li>
+        <li><a href="#testimonial" style="color:#00aaff;">Testimonial</a></li>
+    </ul>
+</section>
+
+<!-- Introduction -->
+<section id="introduction" class="section">
+  <h2>Learning Philosophy</h2>
+  <p>
+  My learning journey is defined by collaboration, curiosity, and a strong belief in collective growth. I view education not merely as an individual pursuit but as a shared process of discovery — one where ideas evolve through dialogue, teamwork, and mutual learning. Leadership, to me, is about enabling others to think critically, contribute confidently, and find purpose in what they do.
+</p>
+<p>
+  Throughout my academic path, I’ve sought to integrate interdisciplinary learning with collaborative problem-solving — from leading editorial teams to co-developing analytical frameworks in finance and economics. Each experience reinforced the value of empathy, accountability, and open communication as pillars of meaningful leadership.
+</p>
+<p>
+  I believe that true learning happens when diverse perspectives converge toward a common goal, challenging assumptions and inspiring innovation. This mindset continues to guide my academic and professional pursuits, shaping how I approach both technology and finance — not as isolated domains but as collaborative ecosystems that thrive on shared understanding and purposeful leadership.
+</p>
+
+
+  <div style="text-align: center; margin-top: 20px;">
+    <img src="group.jpeg" alt="WWV Labs Club Group Photo" 
+         style="width: 60%; max-width: 600px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+  </div>
+</section>
+
+<!-- Resume -->
+<section id="resume" class="section">
+  <h2>Resume</h2>
+  <p>You can view or download my resume below:</p>
+  <a href="resume.pdf" target="_blank" class="resume-btn">Open My Resume (PDF)</a>
+</section>
+
+
+<!-- Projects -->
+<section id="projects" class="section">
+  <h2>Interdisciplinary Projects and Research</h2>
+  <p>My research blends economics, computer science, and policy analysis, emphasizing the importance of interdisciplinary thinking in addressing modern challenges.</p>
+
+  <!-- Project 1 -->
+  <div class="project">
+    <div class="project-content">
+      <div class="project-text">
+        <h3>The New Development Bank’s Engagement in India</h3>
+        <p><strong>Overview & Objectives:</strong> Integrated economics, data analytics, and policy research to study the New Development Bank’s financing patterns in India, focusing on transparency and equitable fund distribution.</p>
+        <p><strong>Methodologies:</strong> Utilized data visualization techniques, regression-based financial modeling, and policy document analysis to assess funding impact across sectors.</p>
+        <p><strong>Outcomes & Innovations:</strong> Proposed a transparency framework enhancing project accountability and equitable state-level fund allocation.</p>
+        <p><strong>Critical Analysis:</strong> Limited data availability was a major challenge, addressed through triangulation using RBI and World Bank datasets.</p>
+      </div>
+      <div class="project-image">
+        <img src="brics.png" alt="New Development Bank Project">
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 2 -->
+  <div class="project">
+    <div class="project-content">
+      <div class="project-text">
+        <h3>The Paradox of Languages in India</h3>
+        <p><strong>Overview & Objectives:</strong> Combined policy analysis and linguistic research to examine NEP 2020’s impact on national unity and cultural integration.</p>
+        <p><strong>Methodologies:</strong> Conducted qualitative surveys, coded policy texts, and used network analysis to study linguistic representation across states.</p>
+        <p><strong>Outcomes & Innovations:</strong> Identified inclusivity gaps in education policies and proposed a balanced multilingual education framework.</p>
+        <p><strong>Critical Analysis:</strong> Quantifying qualitative cultural data was challenging; resolved using a weighted linguistic diversity index.</p>
+      </div>
+      <div class="project-image">
+        <img src="lang.jpg" alt="Paradox of Languages Project">
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 3 -->
+  <div class="project">
+    <div class="project-content">
+      <div class="project-text">
+        <h3>Great Financial Crisis of 2007–08</h3>
+        <p><strong>Overview & Objectives:</strong> A research paper presented at IIT Roorkee, analyzing the role of financial derivatives and behavioral biases in triggering systemic collapse.</p>
+        <p><strong>Methodologies:</strong> Applied quantitative models, subprime rate data analysis, and behavioral finance frameworks to interpret investor irrationality.</p>
+        <p><strong>Outcomes & Innovations:</strong> Demonstrated how leverage and perception of risk contributed to the global meltdown and proposed predictive behavior-based regulations.</p>
+        <p><strong>Critical Analysis:</strong> Balancing statistical precision with psychological theory posed a challenge; resolved through iterative data modeling and peer review.</p>
+      </div>
+      <div class="project-image">
+        <img src="gfc.jpg" alt="Great Financial Crisis Research">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Advanced Skills -->
+<section id="skills" class="section">
+  <h2>Skills</h2>
+  <p>
+    My skill set bridges analytical reasoning, technical proficiency, and strategic thinking. I’m deeply interested in combining computational methods with economic and financial insights to create data-driven, real-world solutions.
+  </p>
+
+  <ul>
+    <li><strong>Technical:</strong> Python, Java, SQL, HTML, CSS, JavaScript, MATLAB</li>
+    <li><strong>Analytical:</strong> Financial modeling, Data visualization, Quantitative analysis</li>
+    <li><strong>Soft Skills:</strong> Leadership, Team coordination, Research communication</li>
+  </ul>
+
+  <div style="display: flex; align-items: center; gap: 25px; margin-top: 25px; flex-wrap: wrap;">
+    <img src="maze.png" alt="Analytical Thinking Graphic" 
+         style="width: 300px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+
+    <div>
+      <p style="font-size: 1.05em;">
+        You can read my latest interdisciplinary research paper here:
+        <a href="research.pdf" target="_blank" style="color: #0056b3; text-decoration: underline;">
+          View Research PDF
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- Leadership -->
+<section id="leadership" class="section">
+  <h2>Leadership</h2>
+  <p><strong>Director | The Purview</strong> <br>
+◦ Mentoring 30+ students from all over India in the economics and finance domain through live projects, consulting, and one-to-
+one guidance.<br>
+◦ Managing data reports, timely submission of articles and drafts, and coordination between multiple verticals.<br>
+</p> <br>
+<p><strong>Vice President | Bulls&Bears – The Finance Club</strong> <br>
+◦ Leading a 60+ member student community, organizing finance-related events and workshops that increased participation by
+40%.<br>
+◦ Oversee end-to-end event management, including logistics, outreach, and participation.<br>
+</p>
+<br>
+<p><strong>Editorial Team Member | PDEU Newsletter</strong> <br>
+◦ Collaborated with faculty and peers to edit, curate and design university publications.<br>
+◦ Managed alignment between written content and visual layout to ensure consistency and quality.<br></p>
+<br>
+<p><strong>Intern | IIT Gandhinagar</strong>  <br>
+◦ Designed interactive youth exhibits using mixed media and TouchDesigner for real-time animation, 3D visuals, and projection
+mapping.<br>
+◦ Coordinated on-site logistics and participant interaction, ensuring engaging visitor experiences.<br>
+  </p>
+
+  <div class="leadership-images">
+    <img src="bnb.jpeg" alt="Leadership at BnB" class="leader-img">
+    <img src="purview.jpeg" alt="Leadership at Purview" class="leader-img">
+  </div>
+</section>
+
+
+<!-- Global Awareness -->
+<section id="ethics" class="section">
+  <h2>Global Engagements</h2>
+
+  <p>
+    My global engagements reflect a commitment to cross-cultural learning and collaboration. 
+    My policy research often explores global issues such as sustainability, equity, and financial inclusion. 
+    Through NITI Tantra, I analyzed ethical dimensions in the gig economy, proposing frameworks that balance growth with worker protection. 
+    I aim to design solutions that uphold integrity, inclusivity, and social responsibility within technology-driven ecosystems.
+  </p>
+
+  <p>
+    I have also participated in international academic forums, interdisciplinary research programs, and student-led initiatives 
+    that promote sustainable development and policy innovation. These experiences have deepened my understanding of how technology 
+    and finance intersect on a global scale, shaping my approach to problem-solving through a lens of collaboration and global citizenship.
+  </p>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <img src="images.png" alt="Global Collaboration Graphic" 
+         style="width: 40%; max-width: 450px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">
+  </div>
+</section>
+
+
+<!-- Future -->
+<section id="future">
+    <h2>Future Aspirations & Professional Development</h2>
+    <p>I aspire to build a career at the intersection of finance, technology, and policy — contributing to sustainable economic innovation. In the long term, I plan to pursue higher studies in finance and policy at LSE, while continuing to explore behavioral finance and economic research through real-world projects and fellowships.</p>
+</section>
+
+<!-- Conclusion -->
+<section id="conclusion">
+    <h2>Conclusion & Self-Assessment</h2>
+    <p>My journey reflects curiosity, perseverance, and interdisciplinary growth. From coding financial models to analyzing policy frameworks, I’ve learned the importance of connecting logic with empathy. My SWOT analysis highlights strengths in analytical thinking and communication, opportunities in policy innovation, and a focus on improving technical fluency and academic publications.</p>
+</section>
+
+<!-- Testimonial -->
+<section id="testimonial">
+    <h2>Testimonial</h2>
+    <p>“Aayushi demonstrates exceptional leadership and intellectual curiosity. Her ability to merge technical precision with economic insight makes her a standout among peers.” — <em>Dr. Anurag Kumar Srivastava - Associate Profession, SLS , PDEU</em></p>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact Me</h2>
+    <form action="mailto:aayushishah.pdeu@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 Aayushi Shah | <a href="https://www.linkedin.com/in/aayushishahprofile" target="_blank" style="color:#00aaff;">LinkedIn</a></p>
+</footer>
+
+<!-- Script -->
+<script>
+const sections = document.querySelectorAll('section');
+const navLi = document.querySelectorAll('nav ul li');
+function removeActive(){ navLi.forEach(li => li.classList.remove('active')); }
+navLi.forEach(li => {
+    li.addEventListener('click', function(){
+        document.querySelector('#' + this.dataset.target).scrollIntoView({behavior:'smooth'});
+    });
+});
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.clientHeight;
+        if(pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight){
+            current = section.getAttribute('id');
+        }
+    });
+    removeActive();
+    navLi.forEach(li => {
+        if(li.dataset.target === current){ li.classList.add('active'); }
+    });
+});
+</script>
+
+</body>
+</html>
